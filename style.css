@@ -1,0 +1,237 @@
+body {
+    background: #eef1f4;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding-top: 40px;
+    transition: 0.3s;
+}
+
+/* Calculator */
+.calculator {
+    width: 340px;
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+/* ------------------ DARK MODE SWITCH ------------------ */
+.themeToggle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.switch {
+    position: relative;
+    width: 46px;
+    height: 24px;
+}
+
+.switch input {
+    display: none;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.3s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: #4a9df8;
+}
+
+input:checked + .slider:before {
+    transform: translateX(22px);
+}
+
+
+/* ------------------ TABS ------------------ */
+
+.tabs {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 15px;
+}
+
+.tab {
+    flex: 1;
+    padding: 10px;
+    background: #e7e9ec;
+    border-radius: 10px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.tab.active {
+    background: #d1d7dc;
+    box-shadow: inset 2px 2px 5px #aaa;
+}
+
+/* ------------------ DISPLAY ------------------ */
+
+.display {
+    height: 55px;
+    background: #f1f4f6;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: right;
+    font-size: 28px;
+    margin-bottom: 20px;
+    box-shadow: inset 2px 2px 5px #bfc4c7;
+    transition: 0.3s;
+}
+
+.mode {
+    display: none;
+}
+
+.mode.active {
+    display: block;
+}
+
+/* ------------------ BUTTONS ------------------ */
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+button {
+    padding: 12px;
+    font-size: 17px;
+    border-radius: 10px;
+    border: none;
+    background: #ffffff;
+    box-shadow: 2px 2px 5px #cfd3d6, -2px -2px 5px #ffffff;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:active {
+    box-shadow: inset 2px 2px 5px #adb2b5;
+}
+
+.op {
+    background: #f2f5f7;
+}
+
+.clear {
+    background: #ffdede;
+}
+
+.del {
+    background: #ffe9c7;
+}
+
+/* ------------------ LOGIC MODE ------------------ */
+
+.inputBox {
+    width: 95%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    background: #f3f5f7;
+    box-shadow: inset 2px 2px 5px #c9cdd0;
+    margin-bottom: 12px;
+}
+
+
+
+.logicButtons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+/* ------------------ CONVERTER ------------------ */
+
+.convertBtn {
+    margin-bottom: 12px;
+    background: #e7eef7;
+    font-weight: bold;
+}
+
+/* ===================================================== */
+/*                      DARK MODE                        */
+/* ===================================================== */
+
+body.dark {
+    background: #0d1117;
+    color: #ff0202;
+}
+
+body.dark .calculator {
+    background: #161b22;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+}
+
+body.dark #display {
+    background: #0c1014;
+    color: #e70606;
+    box-shadow: inset 2px 2px 5px #000;
+}
+
+body.dark .tab {
+    background: #22272e;
+    color: rgb(6, 174, 76);
+}
+
+body.dark .tab.active {
+    background: #2d333b;
+    box-shadow: inset 2px 2px 5px #000;
+}
+
+body.dark button {
+    background: #1c2128;
+    color: #b083f9;
+    box-shadow: 2px 2px 5px #0a0c0f, -2px -2px 5px #2d333b;
+}
+
+body.dark button:active {
+    box-shadow: inset 2px 2px 5px #000;
+}
+
+body.dark .op {
+    background: #22272e;
+}
+
+body.dark .inputBox {
+    background: #1b1f24;
+    color: #fff;
+    box-shadow: inset 2px 2px 5px #000;
+}
+
+body.dark .output {
+    background: #6293d8;
+}
+
+body.dark .convertBtn {
+    background: #1c2733;
+}

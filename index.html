@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Calculator</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="calculator">
+
+    <!-- DARK MODE SWITCH -->
+    <div class="themeToggle">
+        <span>🌞</span>
+        <label class="switch">
+            <input type="checkbox" id="themeSwitch" onchange="toggleTheme()">
+            <span class="slider round"></span>
+        </label>
+        <span>🌙</span>
+    </div>
+
+    <!-- MODE TABS -->
+    <div class="tabs">
+        <button class="tab active" onclick="switchMode('normal')">Normal</button>
+        <button class="tab" onclick="switchMode('logic')">Logic</button>
+        <button class="tab" onclick="switchMode('convert')">Convert</button>
+    </div>
+
+    <!-- DISPLAY -->
+    <div id="display" class="display">0</div>
+
+    <!-- NORMAL MODE -->
+    <div id="normalMode" class="mode active">
+        <div class="buttons">
+            
+            <button onclick="pressKey('7')">7</button>
+            <button onclick="pressKey('8')">8</button>
+            <button onclick="pressKey('9')">9</button>
+            <button class="op" onclick="pressKey('/')">÷</button>
+
+            <button onclick="pressKey('4')">4</button>
+            <button onclick="pressKey('5')">5</button>
+            <button onclick="pressKey('6')">6</button>
+            <button class="op" onclick="pressKey('*')">×</button>
+
+            <button onclick="pressKey('1')">1</button>
+            <button onclick="pressKey('2')">2</button>
+            <button onclick="pressKey('3')">3</button>
+            <button class="op" onclick="pressKey('-')">−</button>
+
+            <button onclick="pressKey('0')">0</button>
+            <button onclick="pressKey('.')">.</button>
+            <button onclick="calculate()">=</button>
+            <button class="op" onclick="pressKey('+')">+</button>
+
+            <button class="clear" onclick="clearDisplay()">C</button>
+            <button class="del" onclick="deleteLast()">DEL</button>
+
+        </div>
+    </div>
+
+    <!-- LOGIC MODE -->
+    <div id="logicMode" class="mode">
+        <label>Input A</label>
+        <input id="logicA" class="inputBox" type="text" placeholder="Enter binary (0/1)">
+
+        <label>Input B</label>
+        <input id="logicB" class="inputBox" type="text" placeholder="Enter binary (0/1)">
+
+        <div class="logicButtons">
+            <button onclick="logicOp('AND')">AND</button>
+            <button onclick="logicOp('OR')">OR</button>
+            <button onclick="logicOp('XOR')">XOR</button>
+            <button onclick="logicOp('NAND')">NAND</button>
+            <button onclick="logicOp('NOR')">NOR</button>
+            <button onclick="logicOp('NOTA')">NOT A</button>
+            <button onclick="logicOp('NOTB')">NOT B</button>
+        </div>
+
+        
+    </div>
+
+
+    <!-- CONVERTER MODE -->
+    <div id="convertMode" class="mode">
+
+        <label>Binary → Decimal</label>
+        <input id="binInput" class="inputBox" type="text" placeholder="Enter binary">
+        <button onclick="binToDec()" class="convertBtn">Convert</button><br><br><br><br>
+        
+
+        <label>Decimal → Binary</label>
+        <input id="decInput" class="inputBox" type="number" placeholder="Enter decimal">
+        <button onclick="decToBin()" class="convertBtn">Convert</button>
+     
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
